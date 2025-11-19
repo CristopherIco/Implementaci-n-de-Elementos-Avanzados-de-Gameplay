@@ -1,0 +1,158 @@
+[gd_scene load_steps=17 format=3 uid="uid://bwd7qxb5rwhvy"]
+
+[ext_resource type="PackedScene" uid="uid://dkal7m7hp0ji7" path="res://Scenas/player.tscn" id="1_lv8o8"]
+[ext_resource type="PackedScene" uid="uid://f0bhdajwoio1" path="res://Scenas/coin.tscn" id="3_31u2b"]
+[ext_resource type="PackedScene" uid="uid://bh85100ri5g1w" path="res://Scenas/ui.tscn" id="3_wakut"]
+[ext_resource type="Shader" uid="uid://b7enje0bi6t5i" path="res://materials/agua.gdshader" id="5_thoph"]
+[ext_resource type="Script" uid="uid://dv18my5nyiqv6" path="res://scripts/water.gd" id="6_8g1gs"]
+[ext_resource type="PackedScene" uid="uid://chdbvxtpvyp5d" path="res://Scenas/plataformtower.tscn" id="6_fesco"]
+[ext_resource type="PackedScene" uid="uid://bxjne87rryk8y" path="res://Scenas/enemigo_persecucion.tscn" id="7_fesco"]
+[ext_resource type="PackedScene" uid="uid://8mrsk6gj3qmc" path="res://Scenas/enemigo_tirador.tscn" id="8_2nwg0"]
+[ext_resource type="PackedScene" uid="uid://bfpbby8swc148" path="res://Scenas/enemigo_pesado.tscn" id="9_mrklw"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lv8o8"]
+
+[sub_resource type="Sky" id="Sky_i0p2h"]
+sky_material = SubResource("ProceduralSkyMaterial_lv8o8")
+
+[sub_resource type="Environment" id="Environment_wakut"]
+background_mode = 2
+sky = SubResource("Sky_i0p2h")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wakut"]
+size = Vector3(20.338135, 1, 18.70169)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_thoph"]
+render_priority = 0
+shader = ExtResource("5_thoph")
+shader_parameter/time = 6026.072
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_thoph"]
+material = SubResource("ShaderMaterial_thoph")
+subdivide_width = 20
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_8g1gs"]
+vertices = PackedVector3Array(3.2789516, 1.9649746, -4.486, 3.2789516, 1.9649746, -2.986, 4.0289516, 1.9649746, -2.736, 8.528952, 1.9649746, -2.986, 8.528952, 1.9649746, -4.486, 4.0289516, 1.4649746, -1.7360001, 4.0289516, 1.4649746, 2.014, 5.7789516, 1.4649746, 2.014, 5.7789516, 1.4649746, -1.7360001, 8.028952, 2.4649746, -1.7360001, 8.028952, 2.4649746, 1.5139999, 9.778952, 2.4649746, 1.5139999, 9.778952, 2.4649746, -1.7360001, -4.2210484, 0.71497464, -0.98600006, -4.2210484, 0.71497464, 0.76399994, 2.2789516, 0.71497464, 0.76399994, 2.2789516, 0.71497464, -0.98600006, 8.028952, 2.2149746, 3.514, 8.028952, 2.2149746, 6.514, 9.778952, 2.2149746, 6.514, 9.778952, 2.2149746, 3.514, 12.028952, 0.96497464, 4.014, 12.028952, 0.96497464, 5.764, 13.528952, 0.96497464, 5.764, 13.528952, 0.96497464, 4.014)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(3, 0, 4), PackedInt32Array(8, 7, 5), PackedInt32Array(5, 7, 6), PackedInt32Array(12, 11, 9), PackedInt32Array(9, 11, 10), PackedInt32Array(16, 15, 13), PackedInt32Array(13, 15, 14), PackedInt32Array(20, 19, 17), PackedInt32Array(17, 19, 18), PackedInt32Array(24, 23, 21), PackedInt32Array(21, 23, 22)]
+geometry_parsed_geometry_type = 1
+
+[node name="level1" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("3_wakut")]
+
+[node name="MenuPausa" type="ColorRect" parent="CanvasLayer/UI"]
+process_mode = 2
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.09411765, 0.09411765, 0.54901963)
+
+[node name="Reanudar" type="Button" parent="CanvasLayer/UI/MenuPausa"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.46354166
+anchor_top = 0.47608024
+anchor_right = 0.5364583
+anchor_bottom = 0.52391976
+grow_horizontal = 2
+grow_vertical = 2
+text = "Reanudar"
+metadata/_edit_use_anchors_ = true
+
+[node name="SalirMenu" type="Button" parent="CanvasLayer/UI/MenuPausa"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4548611
+anchor_top = 0.5787037
+anchor_right = 0.5494792
+anchor_bottom = 0.6265432
+grow_horizontal = 2
+grow_vertical = 2
+text = "Salir al Menu"
+metadata/_edit_use_anchors_ = true
+
+[node name="player" parent="." instance=ExtResource("1_lv8o8")]
+transform = Transform3D(-0.005029993, 0, -0.3299055, 0, 0.11767663, 0, 0.32784376, 0, -0.0050616264, -1.7069075, 0.53274554, 0.19151708)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wakut")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73943144, 0.6732319, -9.969272e-09, -0.027276304, 0.029958427, 0.99917895, 0.6726791, -0.7388243, 0.04051548, 3.3802795, 6.9461, -3.647068)
+
+[node name="coins" type="Node3D" parent="."]
+
+[node name="coin" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8718666, 1.9788774, -0.49467534)
+
+[node name="coin2" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.658809, 1.0672092, 0.086452454)
+
+[node name="coin3" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1974945, 1.7419195, -3.7134228)
+
+[node name="coin4" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7434025, 2.1865249, 0.36491483)
+
+[node name="coin5" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.149641, 2.1908183, 4.8253326)
+
+[node name="coin6" parent="coins" instance=ExtResource("3_31u2b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.033264, 0.7404542, 4.668845)
+
+[node name="deathplane" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="deathplane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.955759, -1.0003936, 0.06514907)
+shape = SubResource("BoxShape3D_wakut")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="deathplane"]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 20.087387, -7.051628, -0.26908708)
+mesh = SubResource("PlaneMesh_thoph")
+script = ExtResource("6_8g1gs")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.036821365, 0.041884422, 0.00872159)
+navigation_mesh = SubResource("NavigationMesh_8g1gs")
+
+[node name="plataforms" type="Node3D" parent="NavigationRegion3D"]
+
+[node name="plataformtower" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(1.197686, 0, 0, 0, 1, 0, 0, 0, 1.8238606, 5.412499, -1.1722165, 0)
+
+[node name="plataformtower2" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(2.9768386, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1.7850254, 0)
+
+[node name="plataformtower3" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(2.3987043, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.6477096, -3.736)
+
+[node name="plataformtower4" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.5915557, 9, -0.16251457, 0)
+
+[node name="plataformtower5" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.5527282, 9, -0.29777145, 5)
+
+[node name="plataformtower6" parent="NavigationRegion3D/plataforms" instance=ExtResource("6_fesco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.827796, -1.5768092, 5)
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="EnemigoPersecucion" parent="Enemies" instance=ExtResource("7_fesco")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.998081, 1.1620119, -0.62700087)
+
+[node name="EnemigoTirador" parent="Enemies" instance=ExtResource("8_2nwg0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8292575, 1.587827, -3.3457127)
+
+[node name="EnemigoPesado" parent="Enemies" instance=ExtResource("9_mrklw")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, 8.955043, 1.9907397, 4.9100533)
+
+[connection signal="pressed" from="CanvasLayer/UI/MenuPausa/Reanudar" to="CanvasLayer/UI" method="_on_reanudar_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/MenuPausa/SalirMenu" to="CanvasLayer/UI" method="_on_salir_menu_pressed"]
+[connection signal="coins_update" from="player" to="CanvasLayer/UI" method="_on_player_coins_update"]
+[connection signal="body_entered" from="deathplane" to="player" method="_on_deathplane_body_entered"]

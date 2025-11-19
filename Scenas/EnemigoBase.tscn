@@ -1,0 +1,119 @@
+[gd_scene load_steps=20 format=3 uid="uid://cpjmltaaya4co"]
+
+[ext_resource type="Script" uid="uid://dfspo2on0o111" path="res://scripts/enemigo_base.gd" id="1_e333g"]
+[ext_resource type="PackedScene" uid="uid://cs510fyyerfxi" path="res://models/KayKit_Adventurers_2.0_FREE/Characters/fbx/Barbarian.fbx" id="1_no5f4"]
+[ext_resource type="PackedScene" uid="uid://brbonjqvgd8vt" path="res://models/KayKit_Adventurers_2.0_FREE/Assets/fbx/axe_2handed.fbx" id="2_ryvwe"]
+[ext_resource type="AnimationLibrary" uid="uid://cw5qkbn8hodtr" path="res://models/Animaciones/Great Sword Idle.fbx" id="3_esqam"]
+[ext_resource type="AnimationLibrary" uid="uid://btaovux6qf5tk" path="res://models/Animaciones/Great Sword Slash.fbx" id="4_5cwey"]
+[ext_resource type="AnimationLibrary" uid="uid://u84nl044fvg" path="res://models/Animaciones/Running.fbx" id="5_5cwey"]
+[ext_resource type="AnimationLibrary" uid="uid://ctppfn5hwsn3m" path="res://models/Animaciones/Two Handed Sword Death.fbx" id="5_esqam"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_no5f4"]
+radius = 0.24121094
+height = 0.71849394
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bkkd4"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e333g"]
+animation = &"Great Sword Slash/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5cwey"]
+animation = &"Great Sword Idle/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wr1ho"]
+animation = &"Running/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r1631"]
+animation = &"Two Handed Sword Death/mixamo_com"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7fmgh"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_e333g"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_r1631"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wr1ho"]
+break_loop_at_end = true
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vy4nf"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_wr1ho"]
+states/Attack/node = SubResource("AnimationNodeAnimation_e333g")
+states/Attack/position = Vector2(394, 195)
+states/Idle/node = SubResource("AnimationNodeAnimation_5cwey")
+states/Idle/position = Vector2(375, 72)
+states/Run/node = SubResource("AnimationNodeAnimation_wr1ho")
+states/Run/position = Vector2(701, 111)
+states/Start/position = Vector2(139, 100)
+"states/Two Handed Sword Death/node" = SubResource("AnimationNodeAnimation_r1631")
+"states/Two Handed Sword Death/position" = Vector2(725, 35)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_7fmgh"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_e333g"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_r1631"), "Idle", "Attack", SubResource("AnimationNodeStateMachineTransition_wr1ho"), "Attack", "Idle", SubResource("AnimationNodeStateMachineTransition_vy4nf")]
+
+[node name="EnemigoBase" type="CharacterBody3D"]
+script = ExtResource("1_e333g")
+
+[node name="pivot" type="Node3D" parent="."]
+
+[node name="Barbarian" parent="pivot" instance=ExtResource("1_no5f4")]
+transform = Transform3D(-0.04341205, 0, -0.24620193, 0, 0.25, 0, 0.24620193, 0, -0.04341205, 0.013340939, 0.0047207586, 0)
+
+[node name="Rig_Medium" parent="pivot/Barbarian" index="0"]
+transform = Transform3D(0.9637779, -0.006979679, -0.2666144, -0.01624435, 0.9962653, -0.084802486, 0.26621056, 0.08606174, 0.9600653, 0.0017333267, -0.052104235, -0.058900174)
+
+[node name="Skeleton3D" parent="pivot/Barbarian/Rig_Medium" index="0"]
+bones/2/rotation = Quaternion(0.08826456, 0.019278573, -0.0045585423, 0.99590015)
+bones/3/rotation = Quaternion(0.17568001, 0.042723615, -0.0041566254, 0.98351115)
+bones/4/rotation = Quaternion(-0.43901163, -0.22328651, -0.86323625, -0.11061341)
+bones/5/rotation = Quaternion(0.018522484, -0.007326853, -0.3677811, 0.92969906)
+bones/6/rotation = Quaternion(0.07141646, -0.22309673, -0.07986377, 0.9688908)
+bones/9/rotation = Quaternion(-0.30501935, 0.30119354, 0.8990993, -0.08869164)
+bones/10/rotation = Quaternion(0.10615371, 0.057890646, 0.4752699, 0.87149227)
+bones/11/rotation = Quaternion(0.11968435, 0.27602577, 0.110803306, 0.94721067)
+bones/13/position = Vector3(-5.209947e-10, 0.09612515, -0.057500016)
+bones/13/rotation = Quaternion(-1.6437715e-08, -1.9798906e-08, 0.7071068, 0.7071067)
+bones/15/rotation = Quaternion(0.92708766, 0.11326774, -0.04270508, 0.3547606)
+bones/16/rotation = Quaternion(0.47029716, -0.01459045, -0.015001558, 0.88226)
+bones/17/rotation = Quaternion(-0.51123, -0.036730267, 0.08464913, 0.85447615)
+bones/19/rotation = Quaternion(0.9849111, -0.13263994, 0.10280855, 0.042276595)
+bones/20/rotation = Quaternion(0.3968588, 0.03207456, -0.012931412, 0.9172279)
+bones/21/rotation = Quaternion(-0.6769047, 0.055514485, -0.13497977, 0.721456)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="pivot/Barbarian/Rig_Medium/Skeleton3D" index="7"]
+transform = Transform3D(0.43236023, -0.10927373, -0.89505446, -0.24463047, 0.9411852, -0.23307572, 0.8678818, 0.3197306, 0.38020048, 0.07969197, 0.69268036, 0.48544782)
+bone_name = "handslot.r"
+bone_idx = 13
+
+[node name="axe_2handed" parent="pivot/Barbarian/Rig_Medium/Skeleton3D/BoneAttachment3D" instance=ExtResource("2_ryvwe")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.007999971, 0.3692923, 0.0042907298)
+shape = SubResource("CapsuleShape3D_no5f4")
+
+[node name="DetectionRange" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionRange"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("SphereShape3D_bkkd4")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../pivot/Barbarian")
+libraries = {
+&"Great Sword Idle": ExtResource("3_esqam"),
+&"Great Sword Slash": ExtResource("4_5cwey"),
+&"Running": ExtResource("5_5cwey"),
+&"Two Handed Sword Death": ExtResource("5_esqam")
+}
+autoplay = "Great Sword Idle/mixamo_com"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../pivot/Barbarian")
+tree_root = SubResource("AnimationNodeStateMachine_wr1ho")
+anim_player = NodePath("../AnimationPlayer")
+
+[editable path="pivot/Barbarian"]

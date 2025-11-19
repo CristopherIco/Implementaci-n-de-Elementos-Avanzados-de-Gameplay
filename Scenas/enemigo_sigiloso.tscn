@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://doeh8ib876oha"]
+
+[ext_resource type="PackedScene" uid="uid://bxjne87rryk8y" path="res://Scenas/enemigo_persecucion.tscn" id="1_j3w8i"]
+[ext_resource type="Script" uid="uid://cny5oeoniek0k" path="res://scripts/enemigo_sigiloso.gd" id="2_c4ntc"]
+[ext_resource type="PackedScene" uid="uid://cabpcol1enn7g" path="res://models/KayKit_Adventurers_2.0_FREE/Characters/fbx/Rogue_Hooded.fbx" id="2_p6c0j"]
+[ext_resource type="PackedScene" uid="uid://c3l2mijgvkxr" path="res://models/KayKit_Adventurers_2.0_FREE/Assets/fbx/dagger.fbx" id="3_c4ntc"]
+
+[node name="EnemigoSigiloso" instance=ExtResource("1_j3w8i")]
+script = ExtResource("2_c4ntc")
+distancia_susto = 4.0
+
+[node name="Barbarian" parent="pivot" index="0"]
+transform = Transform3D(-0.04341205, 0, -0.24620193, 0, 0.25, 0, 0.24620193, 0, -0.04341205, 0, 0, 0)
+visible = false
+
+[node name="Rogue_Hooded" parent="pivot" index="1" instance=ExtResource("2_p6c0j")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Rig_Medium" parent="pivot/Rogue_Hooded" index="0"]
+transform = Transform3D(0.963778, -0.0069796797, -0.2666144, -0.016244352, 0.99626535, -0.084802486, 0.2662106, 0.086061746, 0.9600653, 0.0017333267, -0.052104235, -0.058900174)
+
+[node name="Skeleton3D" parent="pivot/Rogue_Hooded/Rig_Medium" index="0"]
+bones/2/rotation = Quaternion(0.08826456, 0.019278573, -0.0045585423, 0.99590015)
+bones/3/rotation = Quaternion(0.17568001, 0.042723615, -0.0041566254, 0.98351115)
+bones/4/rotation = Quaternion(-0.43901163, -0.22328651, -0.86323625, -0.11061341)
+bones/5/rotation = Quaternion(0.018522484, -0.007326853, -0.3677811, 0.92969906)
+bones/6/rotation = Quaternion(0.07141646, -0.22309673, -0.07986377, 0.9688908)
+bones/9/rotation = Quaternion(-0.30501935, 0.30119354, 0.8990993, -0.08869164)
+bones/10/rotation = Quaternion(0.10615371, 0.057890646, 0.4752699, 0.87149227)
+bones/11/rotation = Quaternion(0.11968435, 0.27602577, 0.110803306, 0.94721067)
+bones/15/rotation = Quaternion(0.92708766, 0.11326774, -0.04270508, 0.3547606)
+bones/16/rotation = Quaternion(0.47029716, -0.01459045, -0.015001558, 0.88226)
+bones/17/rotation = Quaternion(-0.51123, -0.036730267, 0.08464913, 0.85447615)
+bones/19/rotation = Quaternion(0.9849111, -0.13263994, 0.10280855, 0.042276595)
+bones/20/rotation = Quaternion(0.3968588, 0.03207456, -0.012931412, 0.9172279)
+bones/21/rotation = Quaternion(-0.6769047, 0.055514485, -0.13497977, 0.721456)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="pivot/Rogue_Hooded/Rig_Medium/Skeleton3D" index="8"]
+transform = Transform3D(0.10927374, 0.4323603, -0.89505446, -0.9411853, -0.24463062, -0.23307577, -0.31973076, 0.86788183, 0.38020048, -0.013334371, 0.70279366, 0.4238841)
+bone_name = "hand.r"
+bone_idx = 12
+
+[node name="dagger" parent="pivot/Rogue_Hooded/Rig_Medium/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("3_c4ntc")]
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008174181, 0.35893166, 2.3841858e-07)
+
+[node name="AnimationPlayer" parent="." index="4"]
+root_node = NodePath("../pivot/Rogue_Hooded")
+
+[node name="AnimationTree" parent="." index="5"]
+root_node = NodePath("../pivot/Rogue_Hooded")
+
+[editable path="pivot/Barbarian"]
+[editable path="pivot/Rogue_Hooded"]

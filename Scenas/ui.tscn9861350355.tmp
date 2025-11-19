@@ -1,0 +1,47 @@
+[gd_scene load_steps=4 format=3 uid="uid://bh85100ri5g1w"]
+
+[ext_resource type="Script" uid="uid://c18iqwqr2otn7" path="res://scripts/ui.gd" id="1_tuuxg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_84nab"]
+font_color = Color(0.42745098, 1, 0.99607843, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tuuxg"]
+font_color = Color(0.42745098, 1, 0.99607843, 1)
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 434.0
+offset_bottom = 123.0
+script = ExtResource("1_tuuxg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -5.0
+offset_right = 2.0
+offset_bottom = 84.0
+grow_horizontal = 2
+color = Color(0.008732583, 0.009511929, 0.0042953747, 0.49019608)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = 438.0
+offset_bottom = 85.0
+
+[node name="TimeLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Tiempo: 0.00 s
+
+"
+label_settings = SubResource("LabelSettings_84nab")
+
+[node name="CoinLabel" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Coins: 0
+
+"
+label_settings = SubResource("LabelSettings_tuuxg")

@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3 uid="uid://bwd7qxb5rwhvy"]
+
+[ext_resource type="PackedScene" uid="uid://dkal7m7hp0ji7" path="res://Scenas/player.tscn" id="1_lv8o8"]
+[ext_resource type="PackedScene" uid="uid://cq2pqatql1jbj" path="res://Scenas/Plataform.tscn" id="2_i0p2h"]
+[ext_resource type="PackedScene" uid="uid://f0bhdajwoio1" path="res://Scenas/coin.tscn" id="3_31u2b"]
+[ext_resource type="PackedScene" uid="uid://bh85100ri5g1w" path="res://Scenas/ui.tscn" id="3_wakut"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lv8o8"]
+
+[sub_resource type="Sky" id="Sky_i0p2h"]
+sky_material = SubResource("ProceduralSkyMaterial_lv8o8")
+
+[sub_resource type="Environment" id="Environment_wakut"]
+background_mode = 2
+sky = SubResource("Sky_i0p2h")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wakut"]
+size = Vector3(20.338135, 1, 18.70169)
+
+[node name="level1" type="Node3D"]
+
+[node name="player" parent="." instance=ExtResource("1_lv8o8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04605198, 1.1369673, -0.40968037)
+
+[node name="Camera3D" type="Camera3D" parent="player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6376165, 0.055280566, 1.7943839)
+fov = 136.94432
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_wakut")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.73943144, 0.6732319, -9.969272e-09, -0.027276304, 0.029958427, 0.99917895, 0.6726791, -0.7388243, 0.04051548, 3.3802795, 6.9461, -3.647068)
+
+[node name="plataforms" type="Node3D" parent="."]
+
+[node name="plataform" parent="plataforms" instance=ExtResource("2_i0p2h")]
+transform = Transform3D(2.2274587, 0, 0, 0, 0.3576904, 0, 0, 0, 2.0800962, 0.6876351, 0.510986, 0.12483382)
+skeleton = NodePath("../..")
+
+[node name="coins" type="Node3D" parent="."]
+
+[node name="coin" parent="coins" instance=ExtResource("3_31u2b")]
+
+[node name="deathplane" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="deathplane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.955759, -1.0003936, 0.06514907)
+shape = SubResource("BoxShape3D_wakut")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="UI" parent="CanvasLayer" instance=ExtResource("3_wakut")]
+
+[connection signal="coins_update" from="player" to="CanvasLayer/UI" method="_on_player_coins_update"]
+[connection signal="body_entered" from="deathplane" to="player" method="_on_deathplane_body_entered"]

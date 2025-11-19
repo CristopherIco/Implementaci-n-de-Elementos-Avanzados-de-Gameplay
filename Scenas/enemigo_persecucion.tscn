@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxjne87rryk8y"]
+
+[ext_resource type="PackedScene" uid="uid://cpjmltaaya4co" path="res://Scenas/EnemigoBase.tscn" id="1_tw117"]
+[ext_resource type="Script" uid="uid://dask11on8tpow" path="res://scripts/enemigo_persecucion.gd" id="2_gnwgu"]
+
+[node name="EnemigoPersecucion" instance=ExtResource("1_tw117")]
+script = ExtResource("2_gnwgu")
+stopping_distance = 1.5
+
+[node name="Rig_Medium" parent="pivot/Barbarian" index="0"]
+transform = Transform3D(0.9637778, -0.0069796788, -0.26661435, -0.016244348, 0.99626523, -0.08480247, 0.26621053, 0.08606174, 0.9600651, 0.0017333267, -0.052104235, -0.058900174)
+
+[node name="AttackTimer" type="Timer" parent="." index="6"]
+wait_time = 1.5
+one_shot = true
+
+[editable path="pivot/Barbarian"]

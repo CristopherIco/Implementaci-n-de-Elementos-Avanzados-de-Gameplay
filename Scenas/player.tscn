@@ -1,0 +1,77 @@
+[gd_scene load_steps=18 format=3 uid="uid://dkal7m7hp0ji7"]
+
+[ext_resource type="Script" uid="uid://bukibvtqmlw86" path="res://scripts/player.gd" id="1_aqduk"]
+[ext_resource type="PackedScene" uid="uid://di7w8joyq53tr" path="res://models/KayKit_Adventurers_2.0_FREE/Characters/fbx/Knight.fbx" id="2_qd8k4"]
+[ext_resource type="AnimationLibrary" uid="uid://rmpf3m37ip6l" path="res://models/Animaciones/Idle.fbx" id="3_761nc"]
+[ext_resource type="AnimationLibrary" uid="uid://br3y4boao2w7i" path="res://models/Animaciones/Jumping.fbx" id="4_qlcej"]
+[ext_resource type="AnimationLibrary" uid="uid://u84nl044fvg" path="res://models/Animaciones/Running.fbx" id="5_hftah"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_svd3q"]
+radius = 0.8173828
+height = 2.5701294
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_761nc"]
+animation = &"Idle/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlcej"]
+animation = &"Jumping/mixamo_com"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hftah"]
+animation = &"Running/mixamo_com"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h0tg0"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ew7jd"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0wv1d"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8q6c7"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5cvsc"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yybwl"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_761nc"]
+switch_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_rkdxh"]
+states/Idle/node = SubResource("AnimationNodeAnimation_761nc")
+states/Idle/position = Vector2(362, 46)
+states/Jump/node = SubResource("AnimationNodeAnimation_qlcej")
+states/Jump/position = Vector2(372, 182)
+states/Run/node = SubResource("AnimationNodeAnimation_hftah")
+states/Run/position = Vector2(621, 113)
+states/Start/position = Vector2(193, 46)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_h0tg0"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_ew7jd"), "Idle", "Jump", SubResource("AnimationNodeStateMachineTransition_0wv1d"), "Jump", "Idle", SubResource("AnimationNodeStateMachineTransition_8q6c7"), "Run", "Jump", SubResource("AnimationNodeStateMachineTransition_5cvsc"), "Jump", "Run", SubResource("AnimationNodeStateMachineTransition_yybwl"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_761nc")]
+
+[node name="player" type="CharacterBody3D"]
+script = ExtResource("1_aqduk")
+rotation_speed = null
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9999226, 0.008713116, 0.008874872, -0.008598766, 0.9998806, -0.012842417, -0.0089857085, 0.01276505, 0.99987817, -0.4760173, 3.105764, 3.258111)
+fov = 92.2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0040339828, 1.1929345, -0.0074424744)
+shape = SubResource("CapsuleShape3D_svd3q")
+
+[node name="Pivot" type="Node3D" parent="."]
+
+[node name="Knight" parent="Pivot" instance=ExtResource("2_qd8k4")]
+transform = Transform3D(-0.17364813, 0, -0.9848078, 0, 1, 0, 0.9848078, 0, -0.17364813, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Pivot/Knight")
+libraries = {
+&"Idle": ExtResource("3_761nc"),
+&"Jumping": ExtResource("4_qlcej"),
+&"Running": ExtResource("5_hftah")
+}
+autoplay = "Idle/mixamo_com"
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Pivot/Knight")
+tree_root = SubResource("AnimationNodeStateMachine_rkdxh")
+anim_player = NodePath("../AnimationPlayer")

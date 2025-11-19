@@ -1,0 +1,73 @@
+[gd_scene load_steps=12 format=3 uid="uid://bfpbby8swc148"]
+
+[ext_resource type="PackedScene" uid="uid://bxjne87rryk8y" path="res://Scenas/enemigo_persecucion.tscn" id="1_8qj4i"]
+[ext_resource type="Script" uid="uid://6xhdsfqwmjvf" path="res://scripts/enemigo_pesado.gd" id="2_fvjw8"]
+[ext_resource type="PackedScene" uid="uid://u4v8ci02jipq" path="res://models/KayKit_Adventurers_2.0_FREE/Characters/gltf/Ranger.glb" id="2_xs0fd"]
+[ext_resource type="PackedScene" uid="uid://cyjahcmf85cbm" path="res://models/KayKit_Adventurers_2.0_FREE/Assets/fbx/sword_2handed_color.fbx" id="3_i5r2u"]
+[ext_resource type="AnimationLibrary" uid="uid://cw5qkbn8hodtr" path="res://models/Animaciones/Great Sword Idle.fbx" id="4_xn3na"]
+[ext_resource type="AnimationLibrary" uid="uid://btaovux6qf5tk" path="res://models/Animaciones/Great Sword Slash.fbx" id="5_fvjw8"]
+[ext_resource type="AnimationLibrary" uid="uid://u84nl044fvg" path="res://models/Animaciones/Running.fbx" id="6_5pup8"]
+[ext_resource type="AnimationLibrary" uid="uid://dowd7rlpquonh" path="res://models/Animaciones/Sword And Shield Attack.fbx" id="7_0bii0"]
+[ext_resource type="AnimationLibrary" uid="uid://bahhvy1evntmh" path="res://models/Animaciones/Sword And Shield Idle.fbx" id="8_kvebo"]
+[ext_resource type="AnimationLibrary" uid="uid://cod4bpa58anfw" path="res://models/Animaciones/Sword And Shield Run.fbx" id="9_8t7dq"]
+[ext_resource type="AnimationLibrary" uid="uid://ctppfn5hwsn3m" path="res://models/Animaciones/Two Handed Sword Death.fbx" id="10_piyo7"]
+
+[node name="EnemigoPesado" instance=ExtResource("1_8qj4i")]
+script = ExtResource("2_fvjw8")
+fuerza_empuje = 100.0
+speed = 2.0
+health = 150
+
+[node name="Barbarian" parent="pivot" index="0"]
+process_mode = 4
+visible = false
+
+[node name="Ranger" parent="pivot" index="1" instance=ExtResource("2_xs0fd")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Rig_Medium" parent="pivot/Ranger" index="0"]
+transform = Transform3D(0.963778, -0.0069796797, -0.2666144, -0.016244352, 0.99626535, -0.084802486, 0.2662106, 0.086061746, 0.9600653, 0.0017333267, -0.052104235, -0.058900174)
+
+[node name="Skeleton3D" parent="pivot/Ranger/Rig_Medium" index="0"]
+bones/2/rotation = Quaternion(0.9270877, 0.11326776, -0.042705085, 0.3547606)
+bones/3/rotation = Quaternion(0.47029716, -0.014590451, -0.015001558, 0.8822601)
+bones/4/rotation = Quaternion(-0.51123, -0.03673027, 0.08464913, 0.8544761)
+bones/6/rotation = Quaternion(0.9849111, -0.13263994, 0.10280855, 0.042276595)
+bones/7/rotation = Quaternion(0.39685884, 0.03207456, -0.012931413, 0.91722804)
+bones/8/rotation = Quaternion(-0.6769046, 0.055514477, -0.13497977, 0.72145605)
+bones/10/rotation = Quaternion(0.08826456, 0.019278573, -0.0045585423, 0.99590015)
+bones/11/rotation = Quaternion(0.17568001, 0.042723615, -0.0041566254, 0.98351115)
+bones/13/rotation = Quaternion(-0.3050194, 0.30119357, 0.8990993, -0.08869164)
+bones/14/rotation = Quaternion(0.10615372, 0.057890646, 0.47526988, 0.87149227)
+bones/15/rotation = Quaternion(0.11968435, 0.27602577, 0.11080331, 0.94721067)
+bones/18/rotation = Quaternion(-0.43901163, -0.22328657, -0.8632361, -0.110613324)
+bones/19/rotation = Quaternion(0.018522484, -0.007326852, -0.36778113, 0.92969906)
+bones/20/rotation = Quaternion(0.07141645, -0.22309673, -0.07986377, 0.9688908)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="pivot/Ranger/Rig_Medium/Skeleton3D" index="8"]
+transform = Transform3D(0.43236014, -0.109273605, -0.8950544, -0.24463052, 0.94118553, -0.23307568, 0.8678818, 0.3197308, 0.38020012, 0.07969204, 0.6926803, 0.48544762)
+bone_name = "handslot.r"
+bone_idx = 17
+
+[node name="sword_2handed_color" parent="pivot/Ranger/Rig_Medium/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("3_i5r2u")]
+
+[node name="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008174181, 0.4016806, 0.055777133)
+
+[node name="AnimationPlayer" parent="." index="4"]
+root_node = NodePath("../pivot/Ranger")
+libraries = {
+&"Great Sword Idle": ExtResource("4_xn3na"),
+&"Great Sword Slash": ExtResource("5_fvjw8"),
+&"Running": ExtResource("6_5pup8"),
+&"Sword And Shield Attack": ExtResource("7_0bii0"),
+&"Sword And Shield Idle": ExtResource("8_kvebo"),
+&"Sword And Shield Run": ExtResource("9_8t7dq"),
+&"Two Handed Sword Death": ExtResource("10_piyo7")
+}
+
+[node name="AnimationTree" parent="." index="5"]
+root_node = NodePath("../pivot/Ranger")
+
+[editable path="pivot/Barbarian"]
+[editable path="pivot/Ranger"]

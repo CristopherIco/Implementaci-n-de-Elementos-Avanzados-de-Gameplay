@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://b37h3klkhhgsx"]
+
+[ext_resource type="Script" uid="uid://c7c15131284a4" path="res://scripts/mina.gd" id="1_iyapy"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_hsjth"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyapy"]
+albedo_color = Color(6.1468163, 1.0174466, 0.68569624, 0.8117647)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hsjth"]
+
+[node name="Mina" type="Area3D"]
+script = ExtResource("1_iyapy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_hsjth")
+surface_material_override/0 = SubResource("StandardMaterial3D_iyapy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("SphereShape3D_hsjth")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
